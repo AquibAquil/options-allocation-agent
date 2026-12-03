@@ -2,11 +2,11 @@
   "last_valid_allocation": {
     "bull_put_spread": 0.0,
     "bear_call_spread": 0.0,
-    "long_strangle": 0.0
+    "long_strangle": 0.45
   },
   "delta": {
     "actual_equity": -0.638942430941443,
-    "equal_equity": 1.7272960427309465,
+    "equal_equity": 1.633000156342241,
     "history": [
       {
         "cycle_id": "2026-08-31T11:28-0400",
@@ -343,53 +343,61 @@
         "actual_equity": -0.638942430941443,
         "equal_weight_equity": 1.7272960427309465,
         "cumulative_delta": -2.3662384736723894
+      },
+      {
+        "cycle_id": "2026-12-03T11:16-0500",
+        "actual_return": 0.0,
+        "equal_weight_return": -0.05459161837690478,
+        "actual_equity": -0.638942430941443,
+        "equal_weight_equity": 1.633000156342241,
+        "cumulative_delta": -2.271942587283684
       }
     ]
   },
   "rejections": {
-    "approve": 14,
+    "approve": 15,
     "modify": 28,
     "reject": 0
   },
   "shadow": {
     "bull_put_spread": {
       "strategy_key": "bull_put_spread",
-      "opened_asof": "2026-11-10",
+      "opened_asof": "2026-12-03",
       "dte_at_open": 10,
       "strikes": [
-        644.0,
-        641.0
+        634.0,
+        631.0
       ],
       "right": "put",
-      "entry": 0.7813651559018524,
-      "max_loss": 2.2186348440981476,
-      "last_pnl": 0.21421609421726373
+      "entry": 0.8209632071289263,
+      "max_loss": 2.1790367928710737,
+      "last_pnl": 0.0
     },
     "bear_call_spread": {
       "strategy_key": "bear_call_spread",
-      "opened_asof": "2026-11-10",
+      "opened_asof": "2026-12-03",
       "dte_at_open": 10,
       "strikes": [
-        708.0,
-        711.0
+        720.0,
+        723.0
       ],
       "right": "call",
-      "entry": 0.6522412950099294,
-      "max_loss": 2.3477587049900706,
-      "last_pnl": -0.007601108518457522
+      "entry": 0.6373410286884109,
+      "max_loss": 2.362658971311589,
+      "last_pnl": 0.0
     },
     "long_strangle": {
       "strategy_key": "long_strangle",
-      "opened_asof": "2026-11-10",
+      "opened_asof": "2026-12-03",
       "dte_at_open": 30,
       "strikes": [
-        760.0,
-        606.0
+        793.0,
+        585.0
       ],
       "right": null,
-      "entry": 15.277325349811022,
-      "max_loss": 15.277325349811022,
-      "last_pnl": -0.9436683115686577
+      "entry": 20.766690158175606,
+      "max_loss": 20.766690158175606,
+      "last_pnl": 0.0
     }
   }
 }
