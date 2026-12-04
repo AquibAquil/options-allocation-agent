@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T16:16:29.871449+00:00",
+  "generated_at": "2026-12-04T09:28:00.691642+00:00",
   "strategies": [
     {
       "key": "bull_put_spread",
@@ -940,17 +940,15 @@
       "asof": "2026-12-03",
       "status": "held_on_failure",
       "verdict": "APPROVE"
+    },
+    {
+      "cycle_id": "2026-12-04T04:27-0500",
+      "asof": "2026-12-04",
+      "status": "skipped_market_closed",
+      "verdict": null
     }
   ],
   "metrics": {
-    "this_cycle": {
-      "cycle_id": "2026-12-03T11:16-0500",
-      "actual_return": 0.0,
-      "equal_weight_return": -0.05459161837690478,
-      "actual_equity": -0.638942430941443,
-      "equal_weight_equity": 1.633000156342241,
-      "cumulative_delta": -2.271942587283684
-    },
     "allocation_delta": {
       "actual_total_return": -1.638942430941443,
       "equal_weight_total_return": 0.6330001563422409,
