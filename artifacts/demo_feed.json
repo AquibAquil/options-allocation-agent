@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T06:53:25.406138+00:00",
+  "generated_at": "2026-12-16T22:01:42.119480+00:00",
   "strategies": [
     {
       "key": "bull_put_spread",
@@ -991,6 +991,12 @@
     },
     {
       "cycle_id": "2026-12-16T01:53-0500",
+      "asof": "2026-12-16",
+      "status": "skipped_market_closed",
+      "verdict": null
+    },
+    {
+      "cycle_id": "2026-12-16T17:01-0500",
       "asof": "2026-12-16",
       "status": "skipped_market_closed",
       "verdict": null
