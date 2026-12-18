@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T18:49:16.122476+00:00",
+  "generated_at": "2026-12-18T18:37:32.728926+00:00",
   "strategies": [
     {
       "key": "bull_put_spread",
@@ -42,24 +42,24 @@
   "state": "live",
   "has_data": true,
   "latest": {
-    "cycle_id": "2026-12-17T13:49-0500",
-    "asof": "2026-12-17",
+    "cycle_id": "2026-12-18T13:37-0500",
+    "asof": "2026-12-18",
     "status": "held_no_change",
     "reason": "no change exceeded the adjustment threshold",
     "is_dry_run": false,
     "market": {
       "symbol": "QQQ",
-      "spot": 665.0925,
-      "spot_asof": "2026-12-17",
-      "realized_vol_21d": 0.4310601933532627,
-      "implied_vol": 0.305,
+      "spot": 675.97,
+      "spot_asof": "2026-12-18",
+      "realized_vol_21d": 0.4370820177917829,
+      "implied_vol": 0.2711,
       "implied_vol_source": "CBOE VXN",
-      "iv_percentile_252d": 89.48412698412699,
+      "iv_percentile_252d": 68.84920634920636,
       "iv_rv": {
-        "implied": 0.305,
-        "realized": 0.4310601933532627,
-        "spread": -0.12606019335326268,
-        "ratio": 0.7075577951825541
+        "implied": 0.2711,
+        "realized": 0.4370820177917829,
+        "spread": -0.1659820177917829,
+        "ratio": 0.6202497219392508
       }
     },
     "portfolio": {
@@ -81,7 +81,7 @@
         "pnl_frac_of_max_loss": null,
         "unrealized_pnl": null,
         "short_strike_distance_sigma": null,
-        "reasoning": "Implied volatility (0.305) is well below realized volatility (0.357\u20110.431) and the IV/RV ratio is 0.71, triggering the invalidation condition that realized vol has risen to meet/exceed implied, so the premium is not justified."
+        "reasoning": "Implied vol (0.271) is well below realized vol (0.437) and IV percentile is high, so the volatility risk premium is unattractive; no evidence the short strike is threatened, but without premium the thesis offers little edge, so allocate 0."
       },
       {
         "key": "bear_call_spread",
@@ -94,7 +94,7 @@
         "pnl_frac_of_max_loss": null,
         "unrealized_pnl": null,
         "short_strike_distance_sigma": null,
-        "reasoning": "Same vol mismatch as the bull put spread; realized volatility exceeds implied, meeting the invalidation rule that realized vol rising erodes the short\u2011vol premium, so the thesis does not hold."
+        "reasoning": "Spot has risen 5.5% over 5\u202fdays, moving toward any short call strike and raising the risk of invalidation; implied vol is also below realized, removing premium benefit, so allocate 0."
       },
       {
         "key": "long_strangle",
@@ -107,7 +107,7 @@
         "pnl_frac_of_max_loss": null,
         "unrealized_pnl": null,
         "short_strike_distance_sigma": null,
-        "reasoning": "Implied\u2011vol percentile is 89.5%, placing IV in the upper part of its historical range, which the invalidation clause flags as protection no longer cheap; therefore the long\u2011vol thesis is invalidated."
+        "reasoning": "Implied vol percentile is 81% (near the top of its range), meaning protection is expensive and the invalidation condition for cheap convexity is met; allocate 0."
       }
     ],
     "decision": {
@@ -117,19 +117,25 @@
         "long_strangle": 0.0
       },
       "reasoning": {
-        "bull_put_spread": "Implied volatility (0.305) is well below realized volatility (0.357\u20110.431) and the IV/RV ratio is 0.71, triggering the invalidation condition that realized vol has risen to meet/exceed implied, so the premium is not justified.",
-        "bear_call_spread": "Same vol mismatch as the bull put spread; realized volatility exceeds implied, meeting the invalidation rule that realized vol rising erodes the short\u2011vol premium, so the thesis does not hold.",
-        "long_strangle": "Implied\u2011vol percentile is 89.5%, placing IV in the upper part of its historical range, which the invalidation clause flags as protection no longer cheap; therefore the long\u2011vol thesis is invalidated."
+        "bull_put_spread": "Implied vol (0.271) is well below realized vol (0.437) and IV percentile is high, so the volatility risk premium is unattractive; no evidence the short strike is threatened, but without premium the thesis offers little edge, so allocate 0.",
+        "bear_call_spread": "Spot has risen 5.5% over 5\u202fdays, moving toward any short call strike and raising the risk of invalidation; implied vol is also below realized, removing premium benefit, so allocate 0.",
+        "long_strangle": "Implied vol percentile is 81% (near the top of its range), meaning protection is expensive and the invalidation condition for cheap convexity is met; allocate 0."
       },
-      "portfolio_rationale": "All three strategies fail their respective thesis or meet invalidation triggers, and with the strong negative correlation between the two credit spreads and only modest diversification benefit from the long strangle, allocating any risk budget would add exposure without a justified edge; holding the budget back avoids unnecessary concentration and respects the snap\u2011to\u2011zero rule.",
+      "portfolio_rationale": "All three strategies are currently unattractive: short\u2011vol spreads lack a favorable IV\u2011RV premium and the bear call faces upward momentum, while the long strangle is overpriced. Correlation analysis shows the two spreads are strongly opposite but both suffer the same premium issue, and the long strangle adds little diversification at a high cost. Keeping the risk budget idle avoids unnecessary exposure.",
       "model": "openai/gpt-oss-120b"
     },
     "challenge": {
       "verdict": "APPROVE",
-      "critique": "All three strategies are correctly set to zero because the evidence shows their invalidation conditions are met. For the credit spreads, realized volatility (5d 0.3468, 10d 0.3570, 21d 0.4311) exceeds implied volatility (0.305) and the IV/RV ratio is 0.71, triggering the invalidation rule that realized vol has risen to meet/exceed implied. For the long strangle, the implied\u2011vol percentile is 89.48% (252\u2011day) and 89.44% (full), placing IV in the upper part of its historical range, which the invalidation clause flags as protection no longer cheap. No performance\u2011chasing rationale is present. The allocations therefore align with the evidence.",
+      "critique": "The allocator\u2019s zero allocations are fully supported by the evidence. For the bull put and bear call spreads, implied volatility (0.271) is well below realized volatility (0.437) and the IV\u2011RV ratio is 0.62, indicating no volatility risk premium, which invalidates the spread theses. The 5\u2011day return of +5.5% shows upward momentum that further challenges the bear call spread. For the long strangle, the implied\u2011vol percentile is 81% (full\u2011range) and 68.9% (252\u2011day), placing it in the upper part of its range, which meets the invalidation condition for expensive protection. No P&L\u2011driven performance chasing is evident. Hence the zero allocations are justified.",
       "evidence_cited": [
-        "market.ivr.spread negative (realized > implied) and iv_rv.ratio 0.71",
-        "market.implied_vol_percentile_252d 89.48412698412699"
+        "iv_rv.ratio = 0.6202497219392508 (implied < realized)",
+        "market.implied_vol = 0.2711",
+        "market.realized_vol.5d = 0.36608127238896626",
+        "market.realized_vol.10d = 0.3426579819968925",
+        "market.realized_vol.21d = 0.4370820177917829",
+        "market.returns.5d = 0.05526328114023449 (upward momentum)",
+        "market.implied_vol_percentile_full = 81.18093922651934",
+        "market.implied_vol_percentile_252d = 68.84920634920636"
       ],
       "modified_allocations": {
         "bull_put_spread": 0.0,
@@ -147,27 +153,27 @@
     "orders": [],
     "metrics": {
       "this_cycle": {
-        "cycle_id": "2026-12-17T13:49-0500",
+        "cycle_id": "2026-12-18T13:37-0500",
         "actual_return": 0.0,
-        "equal_weight_return": -0.026434166460984287,
+        "equal_weight_return": 0.011354670264318573,
         "actual_equity": -0.638942430941443,
-        "equal_weight_equity": 1.5898331583786767,
-        "cumulative_delta": -2.2287755893201195
+        "equal_weight_equity": 1.6078851896673467,
+        "cumulative_delta": -2.24682762060879
       },
       "allocation_delta": {
         "actual_total_return": -1.638942430941443,
-        "equal_weight_total_return": 0.5898331583786767,
-        "allocation_delta": -2.2287755893201195,
-        "cycles": 44,
+        "equal_weight_total_return": 0.6078851896673467,
+        "allocation_delta": -2.24682762060879,
+        "cycles": 45,
         "beats_equal_weight": false
       },
       "rejection": {
-        "total_reviews": 44,
-        "approve": 16,
+        "total_reviews": 45,
+        "approve": 17,
         "modify": 28,
         "reject": 0,
-        "rejection_rate": 0.6363636363636364,
-        "approval_rate": 0.36363636363636365
+        "rejection_rate": 0.6222222222222222,
+        "approval_rate": 0.37777777777777777
       }
     }
   },
@@ -435,6 +441,12 @@
       "actual_equity": -0.638942430941443,
       "equal_weight_equity": 1.5898331583786767,
       "cumulative_delta": -2.2287755893201195
+    },
+    {
+      "cycle_id": "2026-12-18T13:37-0500",
+      "actual_equity": -0.638942430941443,
+      "equal_weight_equity": 1.6078851896673467,
+      "cumulative_delta": -2.24682762060879
     }
   ],
   "cycles": [
@@ -1007,31 +1019,37 @@
       "asof": "2026-12-17",
       "status": "held_no_change",
       "verdict": "APPROVE"
+    },
+    {
+      "cycle_id": "2026-12-18T13:37-0500",
+      "asof": "2026-12-18",
+      "status": "held_no_change",
+      "verdict": "APPROVE"
     }
   ],
   "metrics": {
     "this_cycle": {
-      "cycle_id": "2026-12-17T13:49-0500",
+      "cycle_id": "2026-12-18T13:37-0500",
       "actual_return": 0.0,
-      "equal_weight_return": -0.026434166460984287,
+      "equal_weight_return": 0.011354670264318573,
       "actual_equity": -0.638942430941443,
-      "equal_weight_equity": 1.5898331583786767,
-      "cumulative_delta": -2.2287755893201195
+      "equal_weight_equity": 1.6078851896673467,
+      "cumulative_delta": -2.24682762060879
     },
     "allocation_delta": {
       "actual_total_return": -1.638942430941443,
-      "equal_weight_total_return": 0.5898331583786767,
-      "allocation_delta": -2.2287755893201195,
-      "cycles": 44,
+      "equal_weight_total_return": 0.6078851896673467,
+      "allocation_delta": -2.24682762060879,
+      "cycles": 45,
       "beats_equal_weight": false
     },
     "rejection": {
-      "total_reviews": 44,
-      "approve": 16,
+      "total_reviews": 45,
+      "approve": 17,
       "modify": 28,
       "reject": 0,
-      "rejection_rate": 0.6363636363636364,
-      "approval_rate": 0.36363636363636365
+      "rejection_rate": 0.6222222222222222,
+      "approval_rate": 0.37777777777777777
     }
   },
   "correlation": {
