@@ -2,11 +2,11 @@
   "last_valid_allocation": {
     "bull_put_spread": 0.0,
     "bear_call_spread": 0.0,
-    "long_strangle": 0.0
+    "long_strangle": 0.45
   },
   "delta": {
     "actual_equity": -0.638942430941443,
-    "equal_equity": 1.6078851896673467,
+    "equal_equity": 1.4851166027091742,
     "history": [
       {
         "cycle_id": "2026-08-31T11:28-0400",
@@ -367,40 +367,48 @@
         "actual_equity": -0.638942430941443,
         "equal_weight_equity": 1.6078851896673467,
         "cumulative_delta": -2.24682762060879
+      },
+      {
+        "cycle_id": "2026-12-22T15:11-0500",
+        "actual_return": 0.0,
+        "equal_weight_return": -0.07635407537000313,
+        "actual_equity": -0.638942430941443,
+        "equal_weight_equity": 1.4851166027091742,
+        "cumulative_delta": -2.1240590336506173
       }
     ]
   },
   "rejections": {
-    "approve": 17,
+    "approve": 18,
     "modify": 28,
     "reject": 0
   },
   "shadow": {
     "bull_put_spread": {
       "strategy_key": "bull_put_spread",
-      "opened_asof": "2026-12-17",
+      "opened_asof": "2026-12-22",
       "dte_at_open": 10,
       "strikes": [
-        630.0,
-        627.0
+        636.0,
+        633.0
       ],
       "right": "put",
-      "entry": 0.8068184882888261,
-      "max_loss": 2.193181511711174,
-      "last_pnl": 0.2055363643669068
+      "entry": 0.7973904777077223,
+      "max_loss": 2.2026095222922777,
+      "last_pnl": 0.0
     },
     "bear_call_spread": {
       "strategy_key": "bear_call_spread",
-      "opened_asof": "2026-12-17",
+      "opened_asof": "2026-12-22",
       "dte_at_open": 10,
       "strikes": [
-        707.0,
-        710.0
+        703.0,
+        706.0
       ],
       "right": "call",
-      "entry": 0.65385611729846,
-      "max_loss": 2.34614388270154,
-      "last_pnl": -0.1586949665002635
+      "entry": 0.6613981379987877,
+      "max_loss": 2.3386018620012123,
+      "last_pnl": 0.0
     },
     "long_strangle": {
       "strategy_key": "long_strangle",
@@ -413,7 +421,7 @@
       "right": null,
       "entry": 18.640757644580887,
       "max_loss": 18.640757644580887,
-      "last_pnl": 0.148915419922659
+      "last_pnl": -9.289702748923645
     }
   }
 }
