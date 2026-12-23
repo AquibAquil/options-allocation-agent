@@ -2,11 +2,11 @@
   "last_valid_allocation": {
     "bull_put_spread": 0.0,
     "bear_call_spread": 0.0,
-    "long_strangle": 0.45
+    "long_strangle": 0.4352423695792318
   },
   "delta": {
-    "actual_equity": -0.638942430941443,
-    "equal_equity": 1.4851166027091742,
+    "actual_equity": -0.5510422331976094,
+    "equal_equity": 1.4169894139821495,
     "history": [
       {
         "cycle_id": "2026-08-31T11:28-0400",
@@ -375,11 +375,19 @@
         "actual_equity": -0.638942430941443,
         "equal_weight_equity": 1.4851166027091742,
         "cumulative_delta": -2.1240590336506173
+      },
+      {
+        "cycle_id": "2026-12-23T14:46-0500",
+        "actual_return": -0.13757138904410846,
+        "equal_weight_return": -0.04587329277899517,
+        "actual_equity": -0.5510422331976094,
+        "equal_weight_equity": 1.4169894139821495,
+        "cumulative_delta": -1.968031647179759
       }
     ]
   },
   "rejections": {
-    "approve": 18,
+    "approve": 19,
     "modify": 28,
     "reject": 0
   },
@@ -395,7 +403,7 @@
       "right": "put",
       "entry": 0.7973904777077223,
       "max_loss": 2.2026095222922777,
-      "last_pnl": 0.0
+      "last_pnl": 0.3714153060449803
     },
     "bear_call_spread": {
       "strategy_key": "bear_call_spread",
@@ -408,20 +416,20 @@
       "right": "call",
       "entry": 0.6613981379987877,
       "max_loss": 2.3386018620012123,
-      "last_pnl": 0.0
+      "last_pnl": 0.023000038684415358
     },
     "long_strangle": {
       "strategy_key": "long_strangle",
-      "opened_asof": "2026-12-17",
+      "opened_asof": "2026-12-23",
       "dte_at_open": 30,
       "strikes": [
-        773.0,
-        585.0
+        746.0,
+        617.0
       ],
       "right": null,
-      "entry": 18.640757644580887,
-      "max_loss": 18.640757644580887,
-      "last_pnl": -9.289702748923645
+      "entry": 13.179890763278479,
+      "max_loss": 13.179890763278479,
+      "last_pnl": 0.0
     }
   }
 }
