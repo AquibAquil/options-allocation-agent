@@ -2,11 +2,11 @@
   "last_valid_allocation": {
     "bull_put_spread": 0.0,
     "bear_call_spread": 0.0,
-    "long_strangle": 0.4352423695792318
+    "long_strangle": 0.44485193189065525
   },
   "delta": {
-    "actual_equity": -0.5510422331976094,
-    "equal_equity": 1.4169894139821495,
+    "actual_equity": -0.44012890276534167,
+    "equal_equity": 1.403286485232434,
     "history": [
       {
         "cycle_id": "2026-08-31T11:28-0400",
@@ -383,52 +383,60 @@
         "actual_equity": -0.5510422331976094,
         "equal_weight_equity": 1.4169894139821495,
         "cumulative_delta": -1.968031647179759
+      },
+      {
+        "cycle_id": "2026-12-30T15:32-0500",
+        "actual_return": -0.20127918288341615,
+        "equal_weight_return": -0.00967045244975135,
+        "actual_equity": -0.44012890276534167,
+        "equal_weight_equity": 1.403286485232434,
+        "cumulative_delta": -1.8434153879977757
       }
     ]
   },
   "rejections": {
-    "approve": 19,
+    "approve": 20,
     "modify": 28,
     "reject": 0
   },
   "shadow": {
     "bull_put_spread": {
       "strategy_key": "bull_put_spread",
-      "opened_asof": "2026-12-22",
+      "opened_asof": "2026-12-30",
       "dte_at_open": 10,
       "strikes": [
-        636.0,
-        633.0
+        646.0,
+        643.0
       ],
       "right": "put",
-      "entry": 0.7973904777077223,
-      "max_loss": 2.2026095222922777,
-      "last_pnl": 0.3714153060449803
+      "entry": 0.7688216513293753,
+      "max_loss": 2.2311783486706247,
+      "last_pnl": 0.0
     },
     "bear_call_spread": {
       "strategy_key": "bear_call_spread",
-      "opened_asof": "2026-12-22",
+      "opened_asof": "2026-12-30",
       "dte_at_open": 10,
       "strikes": [
-        703.0,
-        706.0
+        695.0,
+        698.0
       ],
       "right": "call",
-      "entry": 0.6613981379987877,
-      "max_loss": 2.3386018620012123,
-      "last_pnl": 0.023000038684415358
+      "entry": 0.6664894920631639,
+      "max_loss": 2.333510507936836,
+      "last_pnl": 0.0
     },
     "long_strangle": {
       "strategy_key": "long_strangle",
-      "opened_asof": "2026-12-23",
+      "opened_asof": "2026-12-30",
       "dte_at_open": 30,
       "strikes": [
-        746.0,
-        617.0
+        734.0,
+        615.0
       ],
       "right": null,
-      "entry": 13.179890763278479,
-      "max_loss": 13.179890763278479,
+      "entry": 11.94804045273014,
+      "max_loss": 11.94804045273014,
       "last_pnl": 0.0
     }
   }
